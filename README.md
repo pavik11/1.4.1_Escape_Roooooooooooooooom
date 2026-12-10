@@ -10,7 +10,7 @@ We built this project using a shared GitHub repository (`TheBattleCats642/1.4.1_
 
 ### Task Ownership & Backlog Split
 
-<img width="968" height="363" alt="image" src="https://github.com/user-attachments/assets/c5ba8cc6-183a-4c46-b5a1-d1fc10d4ffc2" />
+<img width="968" height="366" alt="image" src="https://github.com/user-attachments/assets/bb3a2a92-a002-4f28-b58a-f28a68e303b7" />
 
 ---
 
@@ -46,7 +46,12 @@ We built this project using a shared GitHub repository (`TheBattleCats642/1.4.1_
 
 ## Code Pictures
 Pavi's Code: <img width="605" height="478" alt="image" src="https://github.com/user-attachments/assets/b69832e3-3b57-4248-ab47-a8030642e8b9" />
+
+
 Pavi's Output: <img width="1189" height="786" alt="image" src="https://github.com/user-attachments/assets/3eaa91ac-4cf3-4966-b8a4-032422224fc5" />
 
 
+Abhiru Code: <img width="624" height="388" alt="image" src="https://github.com/user-attachments/assets/6280d34a-6da3-4138-a6e3-b5ce75825496" />
 
+
+Abhiru Output: <img width="708" height="533" alt="image" src="https://github.com/user-attachments/assets/13c76236-9dc8-4262-9f4c-920acd9840a6" />
