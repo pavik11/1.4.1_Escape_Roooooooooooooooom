@@ -1,16 +1,16 @@
 /*
-* Problem 1: Escape Room
-* 
-* V1.0
-* 10/10/2019
-* Copyright(c) 2019 PLTW to present. All rights reserved
+- Problem 1: Escape Room
+- 
+- V1.0
+- 10/10/2019
+- Copyright(c) 2019 PLTW to present. All rights reserved
 */
 import java.util.Scanner;
 
 /**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
+- Create an escape room game where the player must navigate
+- to the other side of the screen in the fewest steps, while
+- avoiding obstacles and collecting prizes.
  */
 public class EscapeRoom
 {
@@ -66,7 +66,7 @@ public class EscapeRoom
     while (play)
     {
       /* TODO: get all the commands working */
-	  /* Your code here */
+      /* Your code here */
       // reset move distance each turn and read the player's command
       px = 0;
       py = 0;
@@ -86,19 +86,50 @@ public class EscapeRoom
       else if (action.equals("down") || action.equals("d")) {
         py = m;
       }
-      // show all available commands
+      // added: jump over 1 space (2x step size) in the chosen direction
+      else if (action.equals("jump") || action.equals("jr")) {
+        px = m * 2;
+      }
+      else if (action.equals("jumpleft") || action.equals("jl")) {
+        px = -(m * 2);
+      }
+      else if (action.equals("jumpup") || action.equals("ju")) {
+        py = -(m * 2);
+      }
+      else if (action.equals("jumpdown") || action.equals("jd")) {
+        py = m * 2;
+      }
+      // added: pick up a prize on the current space and update score
+      else if (action.equals("pickup") || action.equals("p")) {
+        score += game.pickupPrize();
+        System.out.println("score=" + score);
+      }
+      // added: check for a trap on the current space before springing it (or apply penalty)
+      else if (action.equals("spring") || action.equals("s")) {
+        if (game.isTrap(0, 0)) {
+          score += game.springTrap(0, 0);
+        }
+        else {
+          System.out.println("No trap here! -5 points.");
+          score -= 5;
+        }
+        System.out.println("score=" + score);
+      }
+      // added: reset the board to replay and update score
+      else if (action.equals("replay")) {
+        score += game.replay();
+        System.out.println("score=" + score);
+      }
+      // show all available commands (updated to include spring)
       else if (action.equals("help") || action.equals("?")) {
         System.out.println("Valid commands: right (r), left (l), up (u), down (d),");
         System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd),");
-        System.out.println("pickup (p), replay, quit (q), help (?)");
+        System.out.println("pickup (p), spring (s), replay, quit (q), help (?)");
       }
       // exit the game loop when the player quits
       else if (action.equals("quit") || action.equals("q")) {
         play = false;
       }
-        // Abhiru add jumps, pickup, and replay
-
-
       // deduct 5 points if the user types an unrecognized command
       else {
         System.out.println("Invalid command! -5 points.");
