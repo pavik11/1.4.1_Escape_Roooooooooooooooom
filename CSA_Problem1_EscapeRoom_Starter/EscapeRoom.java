@@ -116,18 +116,21 @@ public class EscapeRoom
         System.out.println("score=" + score);
       }
       // added: reset the board to replay and update score
-      else if (action.equals("replay")) {
+      else if (action.equals("replay") || action.equals("r")) {
         score += game.replay();
         System.out.println("score=" + score);
+        System.out.println("steps=" + game.getSteps());
+        System.out.println("Restarting the game!");
       }
       // show all available commands (updated to include spring)
       else if (action.equals("help") || action.equals("?")) {
         System.out.println("Valid commands: right (r), left (l), up (u), down (d),");
         System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd),");
-        System.out.println("pickup (p), spring (s), replay, quit (q), help (?)");
+        System.out.println("pickup (p), spring (s), replay (r), quit (q), help (?)");
       }
       // exit the game loop when the player quits
       else if (action.equals("quit") || action.equals("q")) {
+        System.out.println("Thanks for playing! Your final score is " + score);
         play = false;
       }
       // deduct 5 points if the user types an unrecognized command
@@ -141,9 +144,8 @@ public class EscapeRoom
       if (px != 0 || py != 0) {
         score += game.movePlayer(px, py);
         System.out.println("score=" + score);
+        System.out.println("steps=" + game.getSteps());
       }
     }
   }
 }
-
-        
